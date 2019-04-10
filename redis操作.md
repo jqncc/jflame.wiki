@@ -1,1 +1,35 @@
-基于jedis
+两个实现jedis和spring-data-redis.   
+spring环境下声明:
+```
+//连接池声明
+<bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+		<property name="maxTotal" value="${redis.pool.maxActive}" />
+		<property name="maxIdle" value="${redis.pool.maxIdle}" />
+		<property name="maxWaitMillis" value="${redis.pool.maxWait}" />
+		<property name="testOnBorrow" value="true" />
+	</bean>
+//使用jedis时声明连接
+<bean id="jedisConnection" class="org.jflame.toolkit.cache.JedisConnection">
+      <constructor-arg name="hostName" value="${redis.host}:${cache.redis.port}"></constructor-arg>
+      <constructor-arg name="mode" value="single"></constructor-arg>
+      <constructor-arg name="database" value="${redis.db}"></constructor-arg>
+      <constructor-arg name="poolConfig" ref="jedisPoolConfig"></constructor-arg>
+      <constructor-arg name="lazy" value="false" ></constructor-arg>
+      <!-- <property name="password" value="${redis.password}"></property> -->
+</bean>
+//使用spring redis时声明仍按spring redis
+ <bean id="redisConnectionFactory"
+		class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="hostName" value="${redis.host}" />
+		<property name="port" value="${redis.port}" />
+		<property name="password" value="${redis.password}" />
+		<property name="usePool" value="true" />
+		<property name="database" value="${redis.db}"></property>
+		<constructor-arg name="poolConfig" ref="jedisPoolConfig"></constructor-arg>
+	</bean>
+//静态工厂创建,使用jedis
+<bean id="redisClient" class="org.jflame.toolkit.cache.RedisClientFactory" factory-method="createClient">
+    <constructor-arg index="0" ref="jedisConnection"></constructor-arg>
+    <!--<constructor-arg index="0" ref="redisConnectionFactory"></constructor-arg>-->
+</bean>
+```
