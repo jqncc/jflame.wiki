@@ -59,3 +59,5 @@ testMap.put(999L, new Pet("999kingcat"));
 testMap.put(888L, new Pet("888kingpig"));
 client.hputAll(hsetkey, testMap);
 ```
+
+[具体查看单元测试类](https://github.com/jqncc/jflame/blob/master/jflame-parent/jflame-toolkit/src/test/java/org/jflame/toolkit/test/RedisTest.java)
