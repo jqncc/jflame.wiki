@@ -1,6 +1,6 @@
 # jflame-toolkit:
 1. 各工具类使用
-2. redis封装
+2. [redis封装类使用](https://github.com/jqncc/jflame/wiki/redis%E5%B0%81%E8%A3%85%E7%B1%BB%E4%BD%BF%E7%94%A8)
 3. zookeeper封装
 4. 加解密/编码转换
 5. excel导入导出
