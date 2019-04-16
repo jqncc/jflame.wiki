@@ -1,5 +1,6 @@
-两个实现jedis和spring-data-redis.   
-spring环境下声明:
+两个实现基于的jedis的[JedisClientImpl](https://github.com/jqncc/jflame/blob/master/jflame-parent/jflame-toolkit/src/main/java/org/jflame/toolkit/cache/JedisClientImpl.java) / [JedisClusterClientImpl](https://github.com/jqncc/jflame/blob/master/jflame-parent/jflame-toolkit/src/main/java/org/jflame/toolkit/cache/JedisClusterClientImpl.java)和 基于spring-data-redis的[SpringCacheClientImpl](https://github.com/jqncc/jflame/blob/master/jflame-parent/jflame-toolkit/src/main/java/org/jflame/toolkit/cache/SpringCacheClientImpl.java)   
+
+spring声明:
 ```
 //连接池声明
 <bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
@@ -32,4 +33,16 @@ spring环境下声明:
     <constructor-arg index="0" ref="jedisConnection"></constructor-arg>
     <!--<constructor-arg index="0" ref="redisConnectionFactory"></constructor-arg>-->
 </bean>
+```
+代码创建  
+```
+//jedis
+JedisConnection jedisConn = new JedisConnection(host, db, poolCfg, false);
+//spring redis
+JedisConnectionFactory jedisConn = new JedisConnectionFactory(poolCfg);
+jedisConn.setDatabase(db);
+jedisConn.setHostName(host);
+jedisConn.setUsePool(true);
+jedisConn.afterPropertiesSet();
+client = RedisClientFactory.createClient(jedisConn);
 ```
