@@ -34,7 +34,7 @@ spring声明:
     <!--<constructor-arg index="0" ref="redisConnectionFactory"></constructor-arg>-->
 </bean>
 ```
-代码创建  
+代码创建:  
 ```
 //jedis
 JedisConnection jedisConn = new JedisConnection(host, db, poolCfg, false);
@@ -45,4 +45,17 @@ jedisConn.setHostName(host);
 jedisConn.setUsePool(true);
 jedisConn.afterPropertiesSet();
 client = RedisClientFactory.createClient(jedisConn);
+```
+使用示例:
+```
+client.set(pet.getName(), pet);
+long ttl = client.ttl(pet.getName());
+Pet cachePet = client.get(pet.getName());
+System.out.println("pet ttl:" + ttl);
+
+//hashset
+Map<Long,Pet> testMap = new HashMap<>();
+testMap.put(999L, new Pet("999kingcat"));
+testMap.put(888L, new Pet("888kingpig"));
+client.hputAll(hsetkey, testMap);
 ```
