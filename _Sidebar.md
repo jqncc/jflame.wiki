@@ -3,7 +3,7 @@
 2. [redis封装类使用](https://github.com/jqncc/jflame/wiki/redis%E5%B0%81%E8%A3%85%E7%B1%BB%E4%BD%BF%E7%94%A8)
 3. zookeeper封装
 4. 加解密/编码转换
-5. excel导入导出
+5. excel/csv导入导出
 6. http/ftp工具
 7. 参数验证
 8. json工具类使用
